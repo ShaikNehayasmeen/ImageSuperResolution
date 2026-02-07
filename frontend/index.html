@@ -1,16 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Image Super Resolution</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Resolution - Enhance Your Images</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Super Resolution (×4)</h1>
+    <div class="container">
+        <div class="header">
+            <div class="badge">✨ SUPER RESOLUTION</div>
+            <h1>Enhance Your <span class="highlight">Images</span></h1>
+            <p class="subtitle">Upload a low-resolution image and watch it transform into crystal-clear, high-resolution quality using AI super-resolution.</p>
+        </div>
 
-    <input type="file" id="imageInput">
-    <button onclick="uploadImage()">Upscale Image</button>
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">⬆️</div>
+                    <h2>Upload Low-Resolution Image</h2>
+                    <p>Drag & drop or click to browse · PNG, JPG, WEBP</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+            </div>
 
-    <p id="status"></p>
+            <!-- Preview Section -->
+            <div id="previewSection" class="preview-section hidden">
+                <div class="comparison-container">
+                    <div class="image-wrapper">
+                        <img id="lowResImage" alt="Low Resolution">
+                        <span class="label">LOW RES</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="image-wrapper">
+                        <img id="highResImage" alt="High Resolution">
+                        <span class="label">ENHANCED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-value">4×</div>
+                    <div class="feature-label">Upscale Factor</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-value">HD+</div>
+                    <div class="feature-label">Quality</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-value">PNG</div>
+                    <div class="feature-label">Format</div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="newImageBtn" class="btn btn-secondary hidden" onclick="resetUpload()">↻ New Image</button>
+                <button id="downloadBtn" class="btn btn-primary hidden" onclick="downloadImage()">⬇ Download Enhanced</button>
+                <button id="uploadBtn" class="btn btn-primary" onclick="triggerUpload()">Upload and Enhance</button>
+            </div>
+
+            <!-- Status -->
+            <p id="status" class="status-message"></p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
